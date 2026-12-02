@@ -112,6 +112,7 @@ model Post {
   isHidden Boolean @default(false)
   visibility PostVisibility @default(PUBLIC)
   likeCount Int @default(0)
+  viewCount Int @default(0)
 
   author   User   @relation(fields: [authorId], references: [id])
   authorId String

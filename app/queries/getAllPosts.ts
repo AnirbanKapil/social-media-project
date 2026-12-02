@@ -12,6 +12,7 @@ export const GetAllPostsDocument = gql`
         imgURL
         imgURLs
         likesCount
+        viewsCount
         isLiked
         isBookmarked
         isReposted
@@ -36,6 +37,7 @@ export const GetAllPostsDocument = gql`
           visibility
           imgURLs
           likesCount
+          viewsCount
           isLiked
           isBookmarked
           isReposted

@@ -11,6 +11,7 @@ export const GetBookmarkedPostsDocument = gql`
         imgURL
         imgURLs
         likesCount
+        viewsCount
         isLiked
         isBookmarked
         isReposted
@@ -35,6 +36,7 @@ export const GetBookmarkedPostsDocument = gql`
           visibility
           imgURLs
           likesCount
+          viewsCount
           isLiked
           isBookmarked
           isReposted

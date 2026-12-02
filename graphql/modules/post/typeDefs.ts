@@ -40,6 +40,7 @@ export const postTypeDefs = gql`
     author: User 
     isLiked: Boolean!
     likesCount: Int!
+    viewsCount: Int!
     isBookmarked: Boolean!
     commentsCount: Int!
     comments: [Comment!]!
@@ -67,6 +68,7 @@ export const postTypeDefs = gql`
 
   type Mutation {
     createPost(payload: CreatePostPayload!): Post
+    recordPostView(postId: String!): Post!
     likePost(postId: String!): Post
     unlikePost(postId: String!): Post
     bookmarkPost(postId: String!): Post

@@ -26,7 +26,7 @@ import AddThreadPartModal from "./post/AddThreadPartModal";
 import { MAX_THREAD_PARTS } from "@/lib/validation";
 import { useMemo } from "react";
 import { getFullName } from "@/lib/displayName";
-import { Check, Lock, Users } from "lucide-react";
+import { Check, Eye, Lock, Users } from "lucide-react";
 import { useUpdatePostVisibilityMutation } from "@/lib/generated";
 import { useToast } from "@/app/context/toast-provider";
 
@@ -45,6 +45,7 @@ type RepostOriginal = {
   imgURLs?: string[] | null;
   createdAt: string;
   likesCount: number;
+  viewsCount: number;
   isLiked: boolean;
   isBookmarked: boolean;
   isReposted: boolean;
@@ -60,10 +61,10 @@ type RepostOriginal = {
   } | null;
 };
 
-export function Feeds ({content, userImg, user, imgSrcs, created, likesCount, isLiked, id, commentsCount,firstName, lastName, isDetailPage = false, isBookmarked, isReposted, repostsCount, repostOf, threadPartCount, visibility = "PUBLIC"} : 
+export function Feeds ({content, userImg, user, imgSrcs, created, likesCount, viewsCount, isLiked, id, commentsCount,firstName, lastName, isDetailPage = false, isBookmarked, isReposted, repostsCount, repostOf, threadPartCount, visibility = "PUBLIC"} : 
     {content : string, userImg? : string | null,
      user : string, imgSrcs : string[], firstName?: string, lastName?: string 
-      created : string, likesCount : number | undefined, isLiked : boolean | undefined, id: string, commentsCount: number | undefined
+      created : string, likesCount : number | undefined, viewsCount?: number, isLiked : boolean | undefined, id: string, commentsCount: number | undefined
       isDetailPage?: boolean, isBookmarked?: boolean, isReposted?: boolean, repostsCount?: number,
       repostOf?: RepostOriginal | null, threadPartCount?: number, visibility?: PostVisibility
     }) {
@@ -95,6 +96,7 @@ export function Feeds ({content, userImg, user, imgSrcs, created, likesCount, is
     const displayVisibility = original?.visibility ?? visibility;
     const displayCreated = original?.createdAt ?? created;
     const displayLikesCount = original ? original.likesCount : likesCount;
+    const displayViewsCount = (original ? original.viewsCount : viewsCount) ?? 0;
     const displayIsLiked = original ? original.isLiked : isLiked;
     const displayIsBookmarked = original ? original.isBookmarked : isBookmarked;
     const displayIsReposted = original ? original.isReposted : isReposted;
@@ -405,6 +407,10 @@ export function Feeds ({content, userImg, user, imgSrcs, created, likesCount, is
                         </Link>
                     </div>
                     <p>{displayCommentsCount}</p>
+                    <div className="flex items-center gap-1" aria-label={`${displayViewsCount} views`}>
+                      <Eye size={18} />
+                      <span className="text-xs">{displayViewsCount}</span>
+                    </div>
                     <div onClick={handleRepostToggle}
                      aria-label={displayIsReposted ? "Undo repost" : "Repost"}
                      className={`cursor-pointer hover:scale-120 transition-transform duration-300 ${displayIsReposted ? "text-green-500" : ""}`}>

@@ -11,6 +11,7 @@ import { ThreadPartCard } from "@/app/src/components/post/ThreadPartCard";
 import {
   useGetCurrentUserQuery,
   useGetPostByIdQuery,
+  useRecordPostViewMutation,
 } from "@/lib/generated";
 import { MAX_THREAD_PARTS } from "@/lib/validation";
 
@@ -18,9 +19,11 @@ export default function PostDetailPage() {
   const { postId } = useParams<{ postId: string }>();
   const router = useRouter();
   const commentsRef = useRef<HTMLElement>(null);
+  const viewedPostRef = useRef<string | null>(null);
   const [showAddPart, setShowAddPart] = useState(false);
   const { data, isLoading, error } = useGetPostByIdQuery({ postId });
   const { data: currentUserData } = useGetCurrentUserQuery({});
+  const { mutate: recordPostView } = useRecordPostViewMutation();
 
   const post = data?.getPostById;
   const thread = post?.thread ?? [];
@@ -40,6 +43,24 @@ export default function PostDetailPage() {
       commentsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }, [isLoading, post]);
+
+  useEffect(() => {
+    if (!post) return;
+
+    const viewId = isThread && threadRoot ? threadRoot.id : (post.repostOf?.id ?? post.id);
+    if (!viewId || viewedPostRef.current === viewId) return;
+    viewedPostRef.current = viewId;
+
+    const storageKey = `post-viewed:${viewId}`;
+    try {
+      if (window.sessionStorage.getItem(storageKey)) return;
+      window.sessionStorage.setItem(storageKey, "1");
+    } catch {
+      // sessionStorage may be unavailable; fall back to the ref guard only
+    }
+
+    recordPostView({ postId: viewId });
+  }, [post, isThread, threadRoot, recordPostView]);
 
   if (isLoading) return <Loader />;
 
@@ -91,6 +112,7 @@ export default function PostDetailPage() {
             imgSrcs={threadRoot.imgURLs}
             created={threadRoot.createdAt}
             likesCount={threadRoot.likesCount}
+            viewsCount={threadRoot.viewsCount}
             isLiked={threadRoot.isLiked}
             isBookmarked={threadRoot.isBookmarked}
             isReposted={threadRoot.isReposted}
@@ -151,6 +173,7 @@ export default function PostDetailPage() {
           imgSrcs={post.imgURLs}
           created={post.createdAt}
           likesCount={post.likesCount}
+          viewsCount={post.viewsCount}
           isLiked={post.isLiked}
           isBookmarked={post.isBookmarked}
           isReposted={post.isReposted}

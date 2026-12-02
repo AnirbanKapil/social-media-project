@@ -163,6 +163,7 @@ export default function ProfilePage() {
               imgSrcs={post?.imgURLs ?? []}
               created={post?.createdAt || "unknown"}
               likesCount={post?.likesCount}
+              viewsCount={post?.viewsCount}
               isLiked={post?.isLiked}
               isBookmarked={post?.isBookmarked}
               isReposted={post?.isReposted}

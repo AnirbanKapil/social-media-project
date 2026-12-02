@@ -10,6 +10,7 @@ export const GetPostByIdDocument = gql`
       imgURLs
       createdAt
       likesCount
+      viewsCount
       isLiked
       isBookmarked
       isReposted
@@ -32,6 +33,7 @@ export const GetPostByIdDocument = gql`
         threadPartCount
         isThreadPart
         likesCount
+        viewsCount
         isLiked
         isBookmarked
         isReposted
@@ -58,6 +60,7 @@ export const GetPostByIdDocument = gql`
         visibility
         imgURLs
         likesCount
+        viewsCount
         isLiked
         isBookmarked
         isReposted

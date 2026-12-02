@@ -30,6 +30,8 @@ export const postResolvers= {
         }
        })
      },
+
+     viewsCount: (parent: { viewCount?: number | null }) => parent.viewCount ?? 0,
      
      isLiked: async(parent : any, arg : any, ctx : any) => { 
         if(!ctx.session?.user){
@@ -179,6 +181,31 @@ export const postResolvers= {
         });
         return post;
      },
+
+    recordPostView : async (
+      _parent: unknown,
+      args: { postId: string },
+      ctx: { session?: { user?: { id?: string | null } | null } | null },
+    ) => {
+        const { postId } = parseInput(postIdArgsSchema, args);
+        const viewerId = ctx.session?.user?.id ?? null;
+
+        const post = await prisma.post.findFirst({
+          where: { id: postId, ...buildVisiblePostWhere(viewerId) },
+        });
+        if (!post) {
+          throw new Error("Post not found");
+        }
+
+        if (viewerId && post.authorId === viewerId) {
+          return post;
+        }
+
+        return await prisma.post.update({
+          where: { id: post.id },
+          data: { viewCount: { increment: 1 } },
+        });
+    },
 
     appendThreadPart : async (
       _parent: unknown,

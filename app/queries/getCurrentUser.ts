@@ -20,6 +20,7 @@ export const GetUserDocument = gql`
         imgURLs
         createdAt
         likesCount
+        viewsCount
         isLiked
         isBookmarked
         isReposted
@@ -36,6 +37,7 @@ export const GetUserDocument = gql`
           visibility
           imgURLs
           likesCount
+          viewsCount
           isLiked
           isBookmarked
           isReposted

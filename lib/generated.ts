@@ -289,7 +289,7 @@ export type GetAllPostsQueryVariables = Exact<{
 }>;
 
 
-export type GetAllPostsQuery = { getAllPosts: { nextCursor: string | null, hasMore: boolean, posts: Array<{ id: string, content: string, visibility: PostVisibility, imgURL: string | null, imgURLs: Array<string>, likesCount: number, isLiked: boolean, isBookmarked: boolean, isReposted: boolean, repostsCount: number, repostOfId: string | null, commentsCount: number, threadRootId: string | null, threadPosition: number | null, threadPartCount: number, isThreadPart: boolean, createdAt: string, author: { id: string, username: string, profileImgUrl: string | null, firstName: string | null, lastName: string | null } | null, repostOf: { id: string, content: string, visibility: PostVisibility, imgURLs: Array<string>, likesCount: number, isLiked: boolean, isBookmarked: boolean, isReposted: boolean, repostsCount: number, commentsCount: number, threadRootId: string | null, threadPosition: number | null, threadPartCount: number, isThreadPart: boolean, createdAt: string, author: { id: string, username: string, profileImgUrl: string | null, firstName: string | null, lastName: string | null } | null } | null }> } };
+export type GetAllPostsQuery = { getAllPosts: { nextCursor: string | null, hasMore: boolean, posts: Array<{ id: string, content: string, visibility: PostVisibility, imgURL: string | null, imgURLs: Array<string>, likesCount: number, viewsCount: number, isLiked: boolean, isBookmarked: boolean, isReposted: boolean, repostsCount: number, repostOfId: string | null, commentsCount: number, threadRootId: string | null, threadPosition: number | null, threadPartCount: number, isThreadPart: boolean, createdAt: string, author: { id: string, username: string, profileImgUrl: string | null, firstName: string | null, lastName: string | null } | null, repostOf: { id: string, content: string, visibility: PostVisibility, imgURLs: Array<string>, likesCount: number, viewsCount: number, isLiked: boolean, isBookmarked: boolean, isReposted: boolean, repostsCount: number, commentsCount: number, threadRootId: string | null, threadPosition: number | null, threadPartCount: number, isThreadPart: boolean, createdAt: string, author: { id: string, username: string, profileImgUrl: string | null, firstName: string | null, lastName: string | null } | null } | null }> } };
 
 export type GetBookmarkedPostsQueryVariables = Exact<{
   first: number;
@@ -297,7 +297,7 @@ export type GetBookmarkedPostsQueryVariables = Exact<{
 }>;
 
 
-export type GetBookmarkedPostsQuery = { getBookmarkedPosts: { nextCursor: string | null, hasMore: boolean, posts: Array<{ id: string, content: string, visibility: PostVisibility, imgURL: string | null, imgURLs: Array<string>, likesCount: number, isLiked: boolean, isBookmarked: boolean, isReposted: boolean, repostsCount: number, repostOfId: string | null, commentsCount: number, threadRootId: string | null, threadPosition: number | null, threadPartCount: number, isThreadPart: boolean, createdAt: string, author: { id: string, username: string, profileImgUrl: string | null, firstName: string | null, lastName: string | null } | null, repostOf: { id: string, content: string, visibility: PostVisibility, imgURLs: Array<string>, likesCount: number, isLiked: boolean, isBookmarked: boolean, isReposted: boolean, repostsCount: number, commentsCount: number, threadRootId: string | null, threadPosition: number | null, threadPartCount: number, isThreadPart: boolean, createdAt: string, author: { id: string, username: string, profileImgUrl: string | null, firstName: string | null, lastName: string | null } | null } | null }> } };
+export type GetBookmarkedPostsQuery = { getBookmarkedPosts: { nextCursor: string | null, hasMore: boolean, posts: Array<{ id: string, content: string, visibility: PostVisibility, imgURL: string | null, imgURLs: Array<string>, likesCount: number, viewsCount: number, isLiked: boolean, isBookmarked: boolean, isReposted: boolean, repostsCount: number, repostOfId: string | null, commentsCount: number, threadRootId: string | null, threadPosition: number | null, threadPartCount: number, isThreadPart: boolean, createdAt: string, author: { id: string, username: string, profileImgUrl: string | null, firstName: string | null, lastName: string | null } | null, repostOf: { id: string, content: string, visibility: PostVisibility, imgURLs: Array<string>, likesCount: number, viewsCount: number, isLiked: boolean, isBookmarked: boolean, isReposted: boolean, repostsCount: number, commentsCount: number, threadRootId: string | null, threadPosition: number | null, threadPartCount: number, isThreadPart: boolean, createdAt: string, author: { id: string, username: string, profileImgUrl: string | null, firstName: string | null, lastName: string | null } | null } | null }> } };
 
 export type GetCommentsQueryVariables = Exact<{
   postId: string;
@@ -314,7 +314,7 @@ export type GetConversationsQuery = { getConversations: Array<{ id: string, isGr
 export type GetCurrentUserQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type GetCurrentUserQuery = { currUser: { id: string, email: string, username: string, firstName: string | null, lastName: string | null, profileImgUrl: string | null, followersCount: number, followingCount: number, posts: Array<{ id: string, content: string, visibility: PostVisibility, imgURL: string | null, imgURLs: Array<string>, createdAt: string, likesCount: number, isLiked: boolean, isBookmarked: boolean, isReposted: boolean, repostsCount: number, repostOfId: string | null, commentsCount: number, threadRootId: string | null, threadPosition: number | null, threadPartCount: number, isThreadPart: boolean, repostOf: { id: string, content: string, visibility: PostVisibility, imgURLs: Array<string>, likesCount: number, isLiked: boolean, isBookmarked: boolean, isReposted: boolean, repostsCount: number, commentsCount: number, threadRootId: string | null, threadPosition: number | null, threadPartCount: number, isThreadPart: boolean, createdAt: string, author: { id: string, username: string, profileImgUrl: string | null, firstName: string | null, lastName: string | null } | null } | null } | null> | null } | null };
+export type GetCurrentUserQuery = { currUser: { id: string, email: string, username: string, firstName: string | null, lastName: string | null, profileImgUrl: string | null, followersCount: number, followingCount: number, posts: Array<{ id: string, content: string, visibility: PostVisibility, imgURL: string | null, imgURLs: Array<string>, createdAt: string, likesCount: number, viewsCount: number, isLiked: boolean, isBookmarked: boolean, isReposted: boolean, repostsCount: number, repostOfId: string | null, commentsCount: number, threadRootId: string | null, threadPosition: number | null, threadPartCount: number, isThreadPart: boolean, repostOf: { id: string, content: string, visibility: PostVisibility, imgURLs: Array<string>, likesCount: number, viewsCount: number, isLiked: boolean, isBookmarked: boolean, isReposted: boolean, repostsCount: number, commentsCount: number, threadRootId: string | null, threadPosition: number | null, threadPartCount: number, isThreadPart: boolean, createdAt: string, author: { id: string, username: string, profileImgUrl: string | null, firstName: string | null, lastName: string | null } | null } | null } | null> | null } | null };
 
 export type GetMediaPostsQueryVariables = Exact<{
   first: number;
@@ -346,14 +346,14 @@ export type GetPopularThreadsQueryVariables = Exact<{
 }>;
 
 
-export type GetPopularThreadsQuery = { getPopularThreads: { nextCursor: string | null, hasMore: boolean, posts: Array<{ id: string, content: string, visibility: PostVisibility, imgURL: string | null, imgURLs: Array<string>, likesCount: number, isLiked: boolean, isBookmarked: boolean, isReposted: boolean, repostsCount: number, repostOfId: string | null, commentsCount: number, threadRootId: string | null, threadPosition: number | null, threadPartCount: number, isThreadPart: boolean, createdAt: string, author: { id: string, username: string, profileImgUrl: string | null, firstName: string | null, lastName: string | null } | null }> } };
+export type GetPopularThreadsQuery = { getPopularThreads: { nextCursor: string | null, hasMore: boolean, posts: Array<{ id: string, content: string, visibility: PostVisibility, imgURL: string | null, imgURLs: Array<string>, likesCount: number, viewsCount: number, isLiked: boolean, isBookmarked: boolean, isReposted: boolean, repostsCount: number, repostOfId: string | null, commentsCount: number, threadRootId: string | null, threadPosition: number | null, threadPartCount: number, isThreadPart: boolean, createdAt: string, author: { id: string, username: string, profileImgUrl: string | null, firstName: string | null, lastName: string | null } | null }> } };
 
 export type GetPostByIdQueryVariables = Exact<{
   postId: string;
 }>;
 
 
-export type GetPostByIdQuery = { getPostById: { id: string, content: string, visibility: PostVisibility, imgURL: string | null, imgURLs: Array<string>, createdAt: string, likesCount: number, isLiked: boolean, isBookmarked: boolean, isReposted: boolean, repostsCount: number, repostOfId: string | null, commentsCount: number, threadRootId: string | null, threadPosition: number | null, threadPartCount: number, isThreadPart: boolean, thread: Array<{ id: string, content: string, visibility: PostVisibility, imgURL: string | null, imgURLs: Array<string>, createdAt: string, threadRootId: string | null, threadPosition: number | null, threadPartCount: number, isThreadPart: boolean, likesCount: number, isLiked: boolean, isBookmarked: boolean, isReposted: boolean, repostsCount: number, commentsCount: number, author: { id: string, username: string, profileImgUrl: string | null, firstName: string | null, lastName: string | null } | null }>, author: { id: string, username: string, profileImgUrl: string | null, firstName: string | null, lastName: string | null } | null, repostOf: { id: string, content: string, visibility: PostVisibility, imgURLs: Array<string>, likesCount: number, isLiked: boolean, isBookmarked: boolean, isReposted: boolean, repostsCount: number, commentsCount: number, threadRootId: string | null, threadPosition: number | null, threadPartCount: number, isThreadPart: boolean, createdAt: string, author: { id: string, username: string, profileImgUrl: string | null, firstName: string | null, lastName: string | null } | null } | null } | null };
+export type GetPostByIdQuery = { getPostById: { id: string, content: string, visibility: PostVisibility, imgURL: string | null, imgURLs: Array<string>, createdAt: string, likesCount: number, viewsCount: number, isLiked: boolean, isBookmarked: boolean, isReposted: boolean, repostsCount: number, repostOfId: string | null, commentsCount: number, threadRootId: string | null, threadPosition: number | null, threadPartCount: number, isThreadPart: boolean, thread: Array<{ id: string, content: string, visibility: PostVisibility, imgURL: string | null, imgURLs: Array<string>, createdAt: string, threadRootId: string | null, threadPosition: number | null, threadPartCount: number, isThreadPart: boolean, likesCount: number, viewsCount: number, isLiked: boolean, isBookmarked: boolean, isReposted: boolean, repostsCount: number, commentsCount: number, author: { id: string, username: string, profileImgUrl: string | null, firstName: string | null, lastName: string | null } | null }>, author: { id: string, username: string, profileImgUrl: string | null, firstName: string | null, lastName: string | null } | null, repostOf: { id: string, content: string, visibility: PostVisibility, imgURLs: Array<string>, likesCount: number, viewsCount: number, isLiked: boolean, isBookmarked: boolean, isReposted: boolean, repostsCount: number, commentsCount: number, threadRootId: string | null, threadPosition: number | null, threadPartCount: number, isThreadPart: boolean, createdAt: string, author: { id: string, username: string, profileImgUrl: string | null, firstName: string | null, lastName: string | null } | null } | null } | null };
 
 export type GetSuggestedUsersQueryVariables = Exact<{
   limit?: number | null | undefined;
@@ -367,12 +367,19 @@ export type GetUserByUsernameQueryVariables = Exact<{
 }>;
 
 
-export type GetUserByUsernameQuery = { getUserByUsername: { id: string, email: string, username: string, firstName: string | null, lastName: string | null, profileImgUrl: string | null, isFollowing: boolean, followersCount: number, followingCount: number, posts: Array<{ id: string, content: string, visibility: PostVisibility, imgURL: string | null, imgURLs: Array<string>, createdAt: string, likesCount: number, isLiked: boolean, isBookmarked: boolean, isReposted: boolean, repostsCount: number, repostOfId: string | null, commentsCount: number, threadRootId: string | null, threadPosition: number | null, threadPartCount: number, isThreadPart: boolean, repostOf: { id: string, content: string, visibility: PostVisibility, imgURLs: Array<string>, likesCount: number, isLiked: boolean, isBookmarked: boolean, isReposted: boolean, repostsCount: number, commentsCount: number, threadRootId: string | null, threadPosition: number | null, threadPartCount: number, isThreadPart: boolean, createdAt: string, author: { id: string, username: string, profileImgUrl: string | null, firstName: string | null, lastName: string | null } | null } | null } | null> | null } | null };
+export type GetUserByUsernameQuery = { getUserByUsername: { id: string, email: string, username: string, firstName: string | null, lastName: string | null, profileImgUrl: string | null, isFollowing: boolean, followersCount: number, followingCount: number, posts: Array<{ id: string, content: string, visibility: PostVisibility, imgURL: string | null, imgURLs: Array<string>, createdAt: string, likesCount: number, viewsCount: number, isLiked: boolean, isBookmarked: boolean, isReposted: boolean, repostsCount: number, repostOfId: string | null, commentsCount: number, threadRootId: string | null, threadPosition: number | null, threadPartCount: number, isThreadPart: boolean, repostOf: { id: string, content: string, visibility: PostVisibility, imgURLs: Array<string>, likesCount: number, viewsCount: number, isLiked: boolean, isBookmarked: boolean, isReposted: boolean, repostsCount: number, commentsCount: number, threadRootId: string | null, threadPosition: number | null, threadPartCount: number, isThreadPart: boolean, createdAt: string, author: { id: string, username: string, profileImgUrl: string | null, firstName: string | null, lastName: string | null } | null } | null } | null> | null } | null };
 
 export type GetUsersQueryVariables = Exact<{ [key: string]: never; }>;
 
 
 export type GetUsersQuery = { users: Array<{ id: string, email: string, username: string, profileImgUrl: string | null } | null> };
+
+export type RecordPostViewMutationVariables = Exact<{
+  postId: string;
+}>;
+
+
+export type RecordPostViewMutation = { recordPostView: { id: string, viewsCount: number } };
 
 export type SearchUsersQueryVariables = Exact<{
   keyword: string;
@@ -1179,6 +1186,7 @@ export const GetAllPostsDocument = new TypedDocumentString(`
       imgURL
       imgURLs
       likesCount
+      viewsCount
       isLiked
       isBookmarked
       isReposted
@@ -1203,6 +1211,7 @@ export const GetAllPostsDocument = new TypedDocumentString(`
         visibility
         imgURLs
         likesCount
+        viewsCount
         isLiked
         isBookmarked
         isReposted
@@ -1256,6 +1265,7 @@ export const GetBookmarkedPostsDocument = new TypedDocumentString(`
       imgURL
       imgURLs
       likesCount
+      viewsCount
       isLiked
       isBookmarked
       isReposted
@@ -1280,6 +1290,7 @@ export const GetBookmarkedPostsDocument = new TypedDocumentString(`
         visibility
         imgURLs
         likesCount
+        viewsCount
         isLiked
         isBookmarked
         isReposted
@@ -1432,6 +1443,7 @@ export const GetCurrentUserDocument = new TypedDocumentString(`
       imgURLs
       createdAt
       likesCount
+      viewsCount
       isLiked
       isBookmarked
       isReposted
@@ -1448,6 +1460,7 @@ export const GetCurrentUserDocument = new TypedDocumentString(`
         visibility
         imgURLs
         likesCount
+        viewsCount
         isLiked
         isBookmarked
         isReposted
@@ -1626,6 +1639,7 @@ export const GetPopularThreadsDocument = new TypedDocumentString(`
       imgURL
       imgURLs
       likesCount
+      viewsCount
       isLiked
       isBookmarked
       isReposted
@@ -1679,6 +1693,7 @@ export const GetPostByIdDocument = new TypedDocumentString(`
     imgURLs
     createdAt
     likesCount
+    viewsCount
     isLiked
     isBookmarked
     isReposted
@@ -1701,6 +1716,7 @@ export const GetPostByIdDocument = new TypedDocumentString(`
       threadPartCount
       isThreadPart
       likesCount
+      viewsCount
       isLiked
       isBookmarked
       isReposted
@@ -1727,6 +1743,7 @@ export const GetPostByIdDocument = new TypedDocumentString(`
       visibility
       imgURLs
       likesCount
+      viewsCount
       isLiked
       isBookmarked
       isReposted
@@ -1817,6 +1834,7 @@ export const GetUserByUsernameDocument = new TypedDocumentString(`
       imgURLs
       createdAt
       likesCount
+      viewsCount
       isLiked
       isBookmarked
       isReposted
@@ -1833,6 +1851,7 @@ export const GetUserByUsernameDocument = new TypedDocumentString(`
         visibility
         imgURLs
         likesCount
+        viewsCount
         isLiked
         isBookmarked
         isReposted
@@ -1902,6 +1921,28 @@ export const useGetUsersQuery = <
     )};
 
 useGetUsersQuery.getKey = (variables?: GetUsersQueryVariables) => variables === undefined ? ['GetUsers'] : ['GetUsers', variables];
+
+export const RecordPostViewDocument = new TypedDocumentString(`
+    mutation RecordPostView($postId: String!) {
+  recordPostView(postId: $postId) {
+    id
+    viewsCount
+  }
+}
+    `);
+
+export const useRecordPostViewMutation = <
+      TError = unknown,
+      TContext = unknown
+    >(options?: UseMutationOptions<RecordPostViewMutation, TError, RecordPostViewMutationVariables, TContext>) => {
+    
+    return useMutation<RecordPostViewMutation, TError, RecordPostViewMutationVariables, TContext>(
+      {
+    mutationKey: ['RecordPostView'],
+    mutationFn: (variables?: RecordPostViewMutationVariables) => useCustomFetcher<RecordPostViewMutation, RecordPostViewMutationVariables>(RecordPostViewDocument, variables)(),
+    ...options
+  }
+    )};
 
 export const SearchUsersDocument = new TypedDocumentString(`
     query SearchUsers($keyword: String!) {

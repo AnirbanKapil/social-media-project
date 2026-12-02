@@ -10,6 +10,7 @@ export const GetPopularThreadsDocument = gql`
         imgURL
         imgURLs
         likesCount
+        viewsCount
         isLiked
         isBookmarked
         isReposted
