@@ -400,33 +400,37 @@ export function Feeds ({content, userImg, user, imgSrcs, created, likesCount, vi
                       </div>
                     )}
                     
-                <div className="relative mt-3 flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-1 sm:w-1/2">
-                    <div className="mt-0.5 cursor-pointer hover:scale-120 transition-transform duration-300">
+                <div className="relative mt-3 flex w-full items-center gap-x-5">
+                    <div className="flex cursor-pointer items-center gap-1 hover:scale-120 transition-transform duration-300">
                         <Link href={isDetailPage ? "#comments" : `/dashboard/post/${targetId}#comments`} aria-label="View comments">
-                          <LuMessageCircle />
+                          <LuMessageCircle size={18} />
                         </Link>
+                        <span className="text-xs">{displayCommentsCount}</span>
                     </div>
-                    <p>{displayCommentsCount}</p>
                     <div className="flex items-center gap-1" aria-label={`${displayViewsCount} views`}>
                       <Eye size={18} />
                       <span className="text-xs">{displayViewsCount}</span>
                     </div>
-                    <div onClick={handleRepostToggle}
-                     aria-label={displayIsReposted ? "Undo repost" : "Repost"}
-                     className={`cursor-pointer hover:scale-120 transition-transform duration-300 ${displayIsReposted ? "text-green-500" : ""}`}>
-                     <AiOutlineRetweet /></div>
-                    <p className="text-xs">{displayRepostsCount}</p>
-                    <div onClick={handleLikeToggle} 
-                    className={`cursor-pointer hover:scale-120 transition-transform duration-300`}>
-                    {displayIsLiked ? ( <FaHeart className="text-red-700" /> ) : (  <FaRegHeart className="" /> )}</div>
-                    <p>{displayLikesCount}  Likes</p> 
+                    <div className="flex items-center gap-1">
+                      <div onClick={handleRepostToggle}
+                       aria-label={displayIsReposted ? "Undo repost" : "Repost"}
+                       className={`flex cursor-pointer items-center hover:scale-120 transition-transform duration-300 ${displayIsReposted ? "text-green-500" : ""}`}>
+                       <AiOutlineRetweet size={18} /></div>
+                      <span className="text-xs">{displayRepostsCount}</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <div onClick={handleLikeToggle}
+                      className={`flex cursor-pointer items-center hover:scale-120 transition-transform duration-300`}>
+                      {displayIsLiked ? ( <FaHeart className="text-red-700" size={18} /> ) : (  <FaRegHeart size={18} /> )}</div>
+                      <span className="text-xs">{displayLikesCount} Likes</span>
+                    </div>
                     <div onClick={handleShare}
                      aria-label="Share post"
-                     className="cursor-pointer hover:scale-120 transition-transform duration-300"><BsUpload /></div>
+                     className="flex cursor-pointer items-center hover:scale-120 transition-transform duration-300"><BsUpload size={18} /></div>
                     <div onClick={handleBookmarkToggle}
                      aria-label={displayIsBookmarked ? "Remove bookmark" : "Bookmark"}
-                     className="cursor-pointer hover:scale-120 transition-transform duration-300">
-                     {displayIsBookmarked ? <FaBookmark className="text-blue-400" /> : <FaRegBookmark />}</div>
+                     className="flex cursor-pointer items-center hover:scale-120 transition-transform duration-300">
+                     {displayIsBookmarked ? <FaBookmark className="text-blue-400" size={18} /> : <FaRegBookmark size={18} />}</div>
                     {shareMsg && (
                       <span className="absolute -top-7 left-1/2 -translate-x-1/2 rounded bg-black/80 px-2 py-1 text-xs text-white">
                         {shareMsg}
